@@ -1,3 +1,4 @@
+CREATE DATABASE customer_analysis;
 CREATE TABLE clients(
 client_id SERIAL PRIMARY KEY,
 client_name VARCHAR(100), 
@@ -15,4 +16,5 @@ sale_id SERIAL PRIMARY KEY,
 client_id INTEGER REFERENCES clients(client_id),
 sale_amount DECIMAL(10,2),
 sale_date DATE
+
 );
