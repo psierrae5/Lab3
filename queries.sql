@@ -1,12 +1,16 @@
 -- EJERCICIO 1
-SELECT cliente_id, COUNT(*) FROM interactions;
+SELECT cliente_id, COUNT(*) FROM interactions GROUP BY cliente_id;
 
 -- EJERCICIO 2
-SELECT c.cliente_id, 
-	SUM(s.sale_amount) as sale_amount, 
-	industry as SUM(c.industry)
-FROM clientes c
-JOIN sales s ON c.cliente_id=s.cliente_id;
+SELECT 
+    c.client_id,
+    c.client_name,
+    c.industry,
+    SUM(s.sale_amount) AS total_sales
+FROM clients c
+JOIN sales s 
+    ON c.client_id = s.client_id
+GROUP BY c.client_id, c.client_name, c.industry;
 
 -- EJERCICIO 3
 -- Supongamos que el cliente es el cliente de id 1
@@ -52,3 +56,4 @@ LEFT JOIN interactions i ON c.client_id = i.client_id
 LEFT JOIN sales s ON c.client_id = s.client_id
 GROUP BY c.client_id, c.client_name, c.industry
 ORDER BY importe_total DESC;
+
